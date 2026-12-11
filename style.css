@@ -383,6 +383,49 @@ button:disabled {
   margin-block-start: 1.5rem;
 }
 
+.panel-subheading {
+  margin: 1.25rem 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+.protected-links-section {
+  margin-block-end: 1.35rem;
+}
+
+.protected-links-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+.resource-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: 0.75rem;
+  border: 1.5px solid var(--brand);
+  background: var(--bg-surface);
+}
+
+.resource-card-body {
+  flex: 1 1 18rem;
+}
+
+.resource-link {
+  text-decoration: none;
+  font-weight: 600;
+  min-block-size: 48px;
+  padding: 0.65rem 1.15rem;
+  border-radius: 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
 .unlocked-banner {
   display: flex;
   align-items: center;

@@ -1,10 +1,11 @@
 {
   "version": "v1.0.1",
-  "generated_at": "2026-12-11T09:20:41.509Z",
+  "generated_at": "2026-12-11T09:25:05.356Z",
   "kdf": "PBKDF2-HMAC-SHA256",
   "iterations": 600000,
   "cipher": "AES-256-GCM",
-  "verifier_b64": "UldFQgEAAAAACSfAz//Gk11/21w7AbZ5ugCz8pUz9Y9HxTzrNPmrNNEON3pyE6Tw5KWUWaaYffW8k9aQXF0xo/P5yoRBIkLX8jVu5j363X5eng==",
+  "verifier_b64": "UldFQgEAAAAACSfA2x9VjlN3EsuNdWcWhBLsAIOT+lmZdE3DqKmCPHQNCRqkKzm3GBjB5l3OurWi8H6sG8/JXvzibeGhr+3uwpQhPSgl6s4tmw==",
+  "protected_links_b64": "UldFQgEAAAAACSfAfi6gEIkBcag/WDTsYLtyvl4svgUesSDA/7RAoWSY2ErsxIiEPCXD6qmEmM5Lf7So+EBKlrBAXKm1wGIlWKaNbZ6Si16zPRRQ8q7RsAbAdyqqAZ8n4Sv43Hm8cRTHZJrLy00s0aQOmWl2UunZxMdeOkeuttN5ft+YRK4eeCil6aM4rOmCPhsojUNiX8MBhxnD6YpSzMGmo+GOCn7DoNXsvX4WBxll922XHXPV1CaDWMpxcEqHc2hQtS5o6kY83mREZ9uQrCs1vqgRvQjYYlbkK6x6GcjWy4zjJeiOqG/J+xHlLzYF3AEtHTkiyy7o/d2dhJ/2zSIVVPB9739AA4bHexGehtGt12OjGOnRxid87eAtkpirb6VsvqqLhWCcyg==",
   "assets": [
     {
       "id": "windows-x64",
@@ -16,7 +17,7 @@
       "encrypted_filename": "windows-x64.zip.enc",
       "zip_size_bytes": 1434499,
       "encrypted_size_bytes": 1434555,
-      "zip_sha256": "7a5c80021981eb09d8a0b075549607960309fc799c528377a698e49d1cc36f3a"
+      "zip_sha256": "c8e5ef6f210f4406cba066f2bd2028a1eda8d611a99cd9983575f6697a931cd5"
     },
     {
       "id": "macos-arm64",
@@ -28,7 +29,7 @@
       "encrypted_filename": "macos-arm64.zip.enc",
       "zip_size_bytes": 1403270,
       "encrypted_size_bytes": 1403326,
-      "zip_sha256": "50ba541d9c91d6cec21743e7c92f421b9d6fdc0b184b8f04749f0ff992ede65c"
+      "zip_sha256": "23f4b8190ba012a0d59b44ad85d5c53c0f57f6083a0451c235c65562c3fef214"
     },
     {
       "id": "macos-x64",
@@ -40,7 +41,7 @@
       "encrypted_filename": "macos-x64.zip.enc",
       "zip_size_bytes": 1471146,
       "encrypted_size_bytes": 1471202,
-      "zip_sha256": "c2e830530ed2b6233d27d9dbce50a9e62227fb6dfda797fe6b67ab2e7bfb0af6"
+      "zip_sha256": "5233c85e44a2764b57ba84dde5240017a0bac68d5cf194ffc754f8a573783ef3"
     }
   ]
 }

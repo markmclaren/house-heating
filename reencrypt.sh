@@ -20,7 +20,8 @@ fi
 node ../radiator-web-rs/scripts/build_encrypted_pages.mjs \
   --binaries-dir "$BIN_DIR" \
   --out-dir "$(pwd)" \
-  --passphrase-file "$(pwd)/.passphrase.local"
+  --passphrase-file "$(pwd)/.passphrase.local" \
+  --links-file "$(pwd)/.protected-links.local.json"
 
 echo ""
 echo "🔑 Active download password (stored locally in .passphrase.local, git-ignored):"

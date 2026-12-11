@@ -1,5 +1,6 @@
 .DS_Store
 .passphrase.local
+.protected-links.local.json
 raw-binaries/
 *.zip
 *.exe

@@ -25,6 +25,8 @@
   const versionBadge = document.getElementById("release-version-badge");
   const downloadsPanel = document.getElementById("downloads-panel");
   const downloadsGrid = document.getElementById("downloads-grid");
+  const protectedLinksSection = document.getElementById("protected-links-section");
+  const protectedLinksGrid = document.getElementById("protected-links-grid");
   const detectedOsNote = document.getElementById("detected-os-note");
   const lockStatusPill = document.getElementById("lock-status-pill");
   const lockStatusText = document.getElementById("lock-status-text");
@@ -158,6 +160,65 @@
       throw new Error("Release manifest not found yet.");
     }
     return resp.json();
+  }
+
+  function renderProtectedLinks(links) {
+    if (!protectedLinksSection || !protectedLinksGrid) return;
+    protectedLinksGrid.textContent = "";
+
+    if (!Array.isArray(links) || links.length === 0) {
+      protectedLinksSection.hidden = true;
+      return;
+    }
+
+    for (const item of links) {
+      if (!item || typeof item.url !== "string") continue;
+      let parsedUrl;
+      try {
+        parsedUrl = new URL(item.url);
+      } catch {
+        continue;
+      }
+      if (parsedUrl.protocol !== "https:" && parsedUrl.protocol !== "http:") {
+        continue;
+      }
+
+      const card = document.createElement("div");
+      card.className = "resource-card";
+
+      const body = document.createElement("div");
+      body.className = "resource-card-body";
+
+      const title = document.createElement("h3");
+      title.className = "dl-title";
+      title.textContent = item.title || "House Sitter Resource";
+      body.appendChild(title);
+
+      if (item.description) {
+        const desc = document.createElement("p");
+        desc.className = "dl-subtitle";
+        desc.textContent = item.description;
+        body.appendChild(desc);
+      }
+
+      const anchor = document.createElement("a");
+      anchor.className = "btn-primary resource-link";
+      anchor.href = parsedUrl.href;
+      anchor.target = "_blank";
+      anchor.rel = "noopener noreferrer";
+      anchor.textContent = item.cta || "Open Link";
+
+      const srNewTab = document.createElement("span");
+      srNewTab.className = "visually-hidden";
+      srNewTab.textContent = " (opens in a new tab)";
+      anchor.appendChild(srNewTab);
+
+      card.appendChild(body);
+      card.appendChild(anchor);
+      protectedLinksGrid.appendChild(card);
+    }
+
+    protectedLinksSection.hidden = protectedLinksGrid.children.length === 0;
   }
 
   function renderDownloadCards() {
@@ -319,7 +380,15 @@
         throw new Error("Verifier mismatch");
       }
 
+      let decryptedLinks = [];
+      if (manifest.protected_links_b64) {
+        const encLinksBytes = base64ToUint8Array(manifest.protected_links_b64);
+        const plainLinksBytes = await decryptRwebEnvelope(encLinksBytes, candidate);
+        decryptedLinks = JSON.parse(new TextDecoder().decode(plainLinksBytes));
+      }
+
       unlockedPassphrase = candidate;
+      renderProtectedLinks(decryptedLinks);
       renderDownloadCards();
       downloadsPanel.hidden = false;
       lockStatusPill.classList.add("is-unlocked");
