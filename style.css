@@ -248,6 +248,15 @@ body {
   max-inline-size: 46rem;
 }
 
+.portal-section + .portal-section {
+  margin-block-start: 1.75rem;
+}
+
+.section-intro {
+  margin: 0 0 1rem;
+  color: var(--text-secondary);
+}
+
 .unlock-box {
   background: var(--bg-subtle);
   border: 1px solid var(--border-subtle);
@@ -426,6 +435,17 @@ button:disabled {
   gap: 0.45rem;
 }
 
+.wifi-image {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  border-radius: 0.5rem;
+}
+
+.wifi-image[hidden] {
+  display: none;
+}
+
 .unlocked-banner {
   display: flex;
   align-items: center;
@@ -440,7 +460,7 @@ button:disabled {
 
 .downloads-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
   gap: 1rem;
 }
 
@@ -509,7 +529,7 @@ button:disabled {
 
 .guide-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   gap: 1rem;
   margin-block-end: 1rem;
 }
@@ -545,6 +565,28 @@ code {
   border-radius: 0.3rem;
   background: var(--bg-subtle);
   border: 1px solid var(--border-subtle);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 35rem) {
+  .main-content {
+    padding-block: 1.25rem 2rem;
+  }
+
+  .hero-card,
+  .guide-card {
+    padding: 1rem;
+  }
+
+  .resource-card {
+    padding: 1rem;
+  }
+
+  .resource-link,
+  #wifi-button,
+  .unlock-actions .btn-primary {
+    inline-size: 100%;
+  }
 }
 
 .site-footer {

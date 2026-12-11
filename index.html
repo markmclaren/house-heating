@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <title>House Heating &amp; Hot Water Control — House Sitter Download</title>
+  <title>House Sitter Portal</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -16,13 +16,13 @@
       <div class="brand">
         <span class="brand-badge" aria-hidden="true">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 3v12m0 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>
-            <path d="M9 7h3M9 11h3"/>
+            <path d="m3 10 9-7 9 7"/>
+            <path d="M5 9v11h14V9M9 20v-6h6v6"/>
           </svg>
         </span>
         <div>
           <span class="brand-eyebrow">House Sitter Portal</span>
-          <span class="brand-name">Home Radiators &amp; Hot Water</span>
+          <span class="brand-name">Welcome to the house</span>
         </div>
       </div>
       <span class="security-pill" id="lock-status-pill">
@@ -30,20 +30,26 @@
           <rect x="4" y="11" width="16" height="10" rx="2"/>
           <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
         </svg>
-        <span id="lock-status-text">AES-256 Encrypted</span>
+        <span id="lock-status-text">Downloads encrypted</span>
       </span>
     </div>
   </header>
 
   <main class="container main-content">
     <section class="hero-card">
-      <h1 id="page-title" tabindex="-1">Download House Heating Control</h1>
+      <h1 id="page-title" tabindex="-1">Welcome to the house</h1>
       <p class="hero-lead">
-        This standalone app lets you check room temperatures, boost or adjust the electric radiators,
-        and trigger hot water boosts from your laptop — no installation or setup required.
+        Find useful information for your stay and access the heating and hot water controls.
       </p>
 
       <div id="live-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+
+      <section class="portal-section" aria-labelledby="heating-heading">
+      <h2 id="heating-heading" class="panel-subheading">House information &amp; heating</h2>
+      <p class="section-intro">
+        Unlock the Wi-Fi information and download the heating and hot water controller for your
+        Windows or Mac laptop.
+      </p>
 
       <!-- Step 1: Passphrase Unlock Form -->
       <form id="unlock-form" class="unlock-box" method="post" action="#" novalidate>
@@ -52,7 +58,7 @@
             Access Password <span class="required-mark" aria-hidden="true">*</span>
           </label>
           <p id="passphrase-hint" class="field-hint">
-            Enter the password Mark sent you to decrypt the download directly in your browser.
+            Enter the password Mark sent you to unlock the downloads and protected resources in your browser.
           </p>
           <div class="password-input-row">
             <input
@@ -85,7 +91,7 @@
 
         <div class="unlock-actions">
           <button id="unlock-submit" type="submit" class="btn-primary">
-            Unlock Downloads
+            Unlock Portal
           </button>
           <span id="release-version-badge" class="meta-note"></span>
         </div>
@@ -93,14 +99,25 @@
 
       <!-- Step 2: Unlocked Download Cards & Protected Links -->
       <div id="downloads-panel" class="downloads-panel" hidden>
-        <div class="unlocked-banner">
+        <div class="unlocked-banner" tabindex="-1">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M20 6 9 17l-5-5"/>
           </svg>
           <div>
             <strong>Portal unlocked.</strong>
-            <span id="detected-os-note">Choose the version for your computer below.</span>
+            <span id="detected-os-note">House information and downloads are available below.</span>
           </div>
+        </div>
+
+        <h2 class="panel-subheading">House information</h2>
+        <div class="resource-card">
+          <div class="resource-card-body">
+            <h3 class="dl-title">Wi-Fi</h3>
+            <p class="dl-subtitle">Decrypt and view the Wi-Fi information on this device.</p>
+          </div>
+          <button type="button" id="wifi-button" class="btn-primary">Show Wi-Fi information</button>
+          <p id="wifi-status" class="field-error" role="status" hidden></p>
+          <img id="wifi-image" class="wifi-image" alt="Wi-Fi connection information" hidden>
         </div>
 
         <div id="protected-links-section" class="protected-links-section" hidden>
@@ -111,11 +128,12 @@
         <h2 class="panel-subheading">Heating &amp; Hot Water Controller Downloads</h2>
         <div id="downloads-grid" class="downloads-grid"></div>
       </div>
+      </section>
     </section>
 
     <!-- First-Time Launch & Usage Guide -->
     <section class="guide-section" aria-labelledby="guide-heading">
-      <h2 id="guide-heading">Quick Start Guide (1 Minute)</h2>
+      <h2 id="guide-heading">Heating controller quick start</h2>
 
       <div class="guide-grid">
         <article class="guide-card" id="guide-windows">
@@ -164,8 +182,8 @@
   <footer class="site-footer">
     <div class="container">
       <p>
-        Client-side decrypted via Web Crypto (<code>PBKDF2-HMAC-SHA256</code> + <code>AES-256-GCM</code>).
-        No credentials or unencrypted binaries are stored on this page.
+        Downloads and house information are decrypted in your browser using Web Crypto
+        (<code>PBKDF2-HMAC-SHA256</code> + <code>AES-256-GCM</code>).
       </p>
     </div>
   </footer>

@@ -1,6 +1,7 @@
 .DS_Store
 .passphrase.local
 .protected-links.local.json
+/WiFi.jpeg
 raw-binaries/
 *.zip
 *.exe

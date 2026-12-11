@@ -30,6 +30,9 @@
   const detectedOsNote = document.getElementById("detected-os-note");
   const lockStatusPill = document.getElementById("lock-status-pill");
   const lockStatusText = document.getElementById("lock-status-text");
+  const wifiButton = document.getElementById("wifi-button");
+  const wifiImage = document.getElementById("wifi-image");
+  const wifiStatus = document.getElementById("wifi-status");
 
   let manifest = null;
   let unlockedPassphrase = null;
@@ -37,6 +40,9 @@
   function detectVisitorPlatform() {
     const uaDataPlatform = (navigator.userAgentData?.platform || "").toLowerCase();
     const ua = (navigator.userAgent || "").toLowerCase();
+    if (/iphone|ipad|ipod|android/.test(ua)) {
+      return "other";
+    }
     if (uaDataPlatform.includes("win") || ua.includes("windows")) {
       return "windows";
     }
@@ -238,6 +244,35 @@
       detectedOsNote.textContent = "We detected macOS — pick Apple Silicon (M1/M2/M3/M4) or Intel below.";
     }
 
+    wifiButton.addEventListener("click", async () => {
+      if (!unlockedPassphrase) return;
+      if (wifiImage.src) {
+        wifiImage.hidden = !wifiImage.hidden;
+        wifiButton.textContent = wifiImage.hidden ? "Show Wi-Fi information" : "Hide Wi-Fi information";
+        return;
+      }
+
+      wifiButton.disabled = true;
+      wifiButton.textContent = "Decrypting Wi-Fi information…";
+      wifiStatus.hidden = true;
+      try {
+        const response = await fetch("./downloads/wifi.jpeg.enc", { cache: "no-cache" });
+        if (!response.ok) throw new Error(`Download failed (HTTP ${response.status}).`);
+        const encrypted = new Uint8Array(await response.arrayBuffer());
+        const image = await decryptRwebEnvelope(encrypted, unlockedPassphrase);
+        wifiImage.src = URL.createObjectURL(new Blob([image], { type: "image/jpeg" }));
+        wifiImage.hidden = false;
+        wifiButton.textContent = "Hide Wi-Fi information";
+        announce("Wi-Fi information is displayed.");
+      } catch (err) {
+        wifiStatus.textContent = `Could not open Wi-Fi information: ${err.message || "Decryption failed."}`;
+        wifiStatus.hidden = false;
+        wifiButton.textContent = "Show Wi-Fi information";
+      } finally {
+        wifiButton.disabled = false;
+      }
+    });
+
     for (const item of sorted) {
       const isRec =
         (osFamily === "windows" && item.os_family === "windows") ||
@@ -394,10 +429,9 @@
       lockStatusPill.classList.add("is-unlocked");
       lockStatusText.textContent = "Unlocked in Browser";
       unlockSubmitBtn.textContent = "Unlocked";
-      announce("Access password verified. Download buttons are now available below.");
+      announce("Access password verified. Protected resources and download buttons are now available below.");
 
-      const firstBtn = downloadsGrid.querySelector("button");
-      firstBtn?.focus();
+      downloadsPanel.querySelector(".unlocked-banner")?.focus();
     } catch (err) {
       if (!manifest) {
         showError(
