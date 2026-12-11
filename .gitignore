@@ -1,0 +1,6 @@
+.DS_Store
+.passphrase.local
+raw-binaries/
+*.zip
+*.exe
+radiator-web-mac*

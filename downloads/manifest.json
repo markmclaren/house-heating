@@ -1,0 +1,46 @@
+{
+  "version": "v1.0.1",
+  "generated_at": "2026-12-11T09:20:41.509Z",
+  "kdf": "PBKDF2-HMAC-SHA256",
+  "iterations": 600000,
+  "cipher": "AES-256-GCM",
+  "verifier_b64": "UldFQgEAAAAACSfAz//Gk11/21w7AbZ5ugCz8pUz9Y9HxTzrNPmrNNEON3pyE6Tw5KWUWaaYffW8k9aQXF0xo/P5yoRBIkLX8jVu5j363X5eng==",
+  "assets": [
+    {
+      "id": "windows-x64",
+      "os_family": "windows",
+      "label": "Windows (64-bit)",
+      "short_label": "for Windows",
+      "description": "Single-file .exe for Windows 10 & Windows 11 laptops/PCs.",
+      "download_filename": "House-Heating-Windows.zip",
+      "encrypted_filename": "windows-x64.zip.enc",
+      "zip_size_bytes": 1434499,
+      "encrypted_size_bytes": 1434555,
+      "zip_sha256": "7a5c80021981eb09d8a0b075549607960309fc799c528377a698e49d1cc36f3a"
+    },
+    {
+      "id": "macos-arm64",
+      "os_family": "macos",
+      "label": "Mac (Apple Silicon M1–M4)",
+      "short_label": "for Mac (Apple Silicon)",
+      "description": "For Macs from 2020+ ( → About This Mac says 'Chip: Apple M1 / M2 / M3 / M4').",
+      "download_filename": "House-Heating-Mac-AppleSilicon.zip",
+      "encrypted_filename": "macos-arm64.zip.enc",
+      "zip_size_bytes": 1403270,
+      "encrypted_size_bytes": 1403326,
+      "zip_sha256": "50ba541d9c91d6cec21743e7c92f421b9d6fdc0b184b8f04749f0ff992ede65c"
+    },
+    {
+      "id": "macos-x64",
+      "os_family": "macos",
+      "label": "Mac (Intel)",
+      "short_label": "for Mac (Intel)",
+      "description": "For older Macs ( → About This Mac says 'Processor: Intel Core').",
+      "download_filename": "House-Heating-Mac-Intel.zip",
+      "encrypted_filename": "macos-x64.zip.enc",
+      "zip_size_bytes": 1471146,
+      "encrypted_size_bytes": 1471202,
+      "zip_sha256": "c2e830530ed2b6233d27d9dbce50a9e62227fb6dfda797fe6b67ab2e7bfb0af6"
+    }
+  ]
+}
